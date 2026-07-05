@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "CIsWRJ8xTnM=",
+  "success": true,
+  "projectFilePath": "D:\\Users\\DELL\\.Net_Projects\\ChattApplication\\Backend\\ChattApplication.Domain\\ChattApplication.Domain.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\DELL\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.25\\microsoft.netcore.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\DELL\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.25\\microsoft.windowsdesktop.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\DELL\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.25\\microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512"
+  ],
+  "logs": []
+}

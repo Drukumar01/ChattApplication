@@ -1,0 +1,15 @@
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\bin\Debug\net8.0\ChattApplication.Application.deps.json
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\bin\Debug\net8.0\ChattApplication.Application.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\bin\Debug\net8.0\ChattApplication.Application.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\bin\Debug\net8.0\ChattApplication.Domain.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\bin\Debug\net8.0\ChattApplication.Domain.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.csproj.AssemblyReference.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.AssemblyInfoInputs.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.AssemblyInfo.cs
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.csproj.CoreCompileInputs.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApp.DAD2E72B.Up2Date
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\refint\ChattApplication.Application.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ChattApplication.Application.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Application\obj\Debug\net8.0\ref\ChattApplication.Application.dll

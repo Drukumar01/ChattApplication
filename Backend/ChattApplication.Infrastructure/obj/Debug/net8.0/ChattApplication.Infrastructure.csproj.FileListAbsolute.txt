@@ -1,0 +1,17 @@
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\bin\Debug\net8.0\ChattApplication.Infrastructure.deps.json
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\bin\Debug\net8.0\ChattApplication.Infrastructure.runtimeconfig.json
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\bin\Debug\net8.0\ChattApplication.Infrastructure.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\bin\Debug\net8.0\ChattApplication.Infrastructure.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\bin\Debug\net8.0\ChattApplication.Domain.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\bin\Debug\net8.0\ChattApplication.Domain.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.csproj.AssemblyReference.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.AssemblyInfoInputs.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.AssemblyInfo.cs
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApp.154E406D.Up2Date
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\refint\ChattApplication.Infrastructure.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ChattApplication.Infrastructure.genruntimeconfig.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Infrastructure\obj\Debug\net8.0\ref\ChattApplication.Infrastructure.dll

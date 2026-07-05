@@ -1,0 +1,11 @@
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\bin\Debug\net8.0\ChattApplication.Domain.deps.json
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\bin\Debug\net8.0\ChattApplication.Domain.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\bin\Debug\net8.0\ChattApplication.Domain.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ChattApplication.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ChattApplication.Domain.AssemblyInfoInputs.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ChattApplication.Domain.AssemblyInfo.cs
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ChattApplication.Domain.csproj.CoreCompileInputs.cache
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ChattApplication.Domain.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\refint\ChattApplication.Domain.dll
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ChattApplication.Domain.pdb
+D:\Users\DELL\.Net_Projects\ChattApplication\Backend\ChattApplication.Domain\obj\Debug\net8.0\ref\ChattApplication.Domain.dll

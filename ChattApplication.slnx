@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="chattapplication.client/chattapplication.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="ChattApplication.Server/ChattApplication.Server.csproj" />
+</Solution>
