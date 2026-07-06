@@ -20,15 +20,27 @@ public async Task<Chat?> GetChatWithMembersAsync(Guid chatId)
         .Include(c => c.GroupAdmin)
         .FirstOrDefaultAsync(c => c.Id == chatId);
 
-public async Task<Chat?> GetChatWithMessagesAsync(Guid chatId, int pageNumber = 1, int pageSize = 50)
-    => await _dbSet
-        .Include(c => c.Messages.OrderByDescending(m => m.CreatedAt).Skip((pageNumber - 1) * pageSize).Take(pageSize))
+public async Task<Chat?> GetChatWithMessagesAsync(
+    Guid chatId,
+    int pageNumber = 1,
+    int pageSize = 50)
+{
+    return await _dbSet
+        .Include(c => c.Messages
+            .OrderBy(m => m.CreatedAt)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize))
             .ThenInclude(m => m.Sender)
-        .Include(c => c.Messages.OrderByDescending(m => m.CreatedAt).Skip((pageNumber - 1) * pageSize).Take(pageSize))
+
+        .Include(c => c.Messages
+            .OrderBy(m => m.CreatedAt)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize))
             .ThenInclude(m => m.Statuses)
                 .ThenInclude(s => s.User)
-        .FirstOrDefaultAsync(c => c.Id == chatId);
 
+        .FirstOrDefaultAsync(c => c.Id == chatId);
+}
 public async Task<IEnumerable<Chat>> GetUserChatsAsync(Guid userId)
 {
     var members = await _context.ChatMembers

@@ -13,12 +13,12 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:5020',
+        target: 'https://silver-bassoon-q7494qwjggqrc9jr4-5020.app.github.dev',
         changeOrigin: true,
         secure: false,
       },
       '/hubs': {
-        target: 'http://localhost:5020',
+        target: 'https://silver-bassoon-q7494qwjggqrc9jr4-5020.app.github.dev',
         changeOrigin: true,
         secure: false,
         ws: true,

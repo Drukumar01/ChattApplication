@@ -12,10 +12,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
-
-
 namespace ChattApplication.API.Extensions;
-
 
 public static class ServiceCollectionExtensions
 {
@@ -29,101 +26,100 @@ public static class ServiceCollectionExtensions
                     maxRetryDelay: TimeSpan.FromSeconds(30),
                     errorNumbersToAdd: null)));
 
+        // Repositories
+        services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IChatRepository, ChatRepository>();
+        services.AddScoped<IMessageRepository, MessageRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-    // Repositories
-    services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
-    services.AddScoped<IUserRepository, UserRepository>();
-    services.AddScoped<IChatRepository, ChatRepository>();
-    services.AddScoped<IMessageRepository, MessageRepository>();
-    services.AddScoped<IUnitOfWork, UnitOfWork>();
+        // Services
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IChatService, ChatService>();
+        services.AddScoped<IMessageService, MessageService>();
+        services.AddScoped<IJwtTokenService, JwtTokenService>();
 
-    // Services
-    services.AddScoped<IAuthService, AuthService>();
-    services.AddScoped<IUserService, UserService>();
-    services.AddScoped<IChatService, ChatService>();
-    services.AddScoped<IMessageService, MessageService>();
-    services.AddScoped<IJwtTokenService, JwtTokenService>();
+        // AutoMapper
+        services.AddAutoMapper(typeof(MappingProfile));
 
-    // AutoMapper
-    services.AddAutoMapper(typeof(MappingProfile));
+        // FluentValidation
+        services.AddValidatorsFromAssembly(typeof(RegisterRequestValidator).Assembly);
 
-    // FluentValidation
-    services.AddValidatorsFromAssembly(typeof(RegisterRequestValidator).Assembly);
+        return services;
+    }
 
-    return services;
-}
-
-public static IServiceCollection AddJwtAuthentication(this IServiceCollection services, IConfiguration configuration)
-{
-    var key = Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!);
-
-    services.AddAuthentication(options =>
+    public static IServiceCollection AddJwtAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
-        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-    })
-    .AddJwtBearer(options =>
-    {
-        options.RequireHttpsMetadata = false;
-        options.SaveToken = true;
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = configuration["Jwt:Issuer"],
-            ValidAudience = configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(key),
-            ClockSkew = TimeSpan.Zero
-        };
+        var key = Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!);
 
-        // SignalR WebSocket token extraction from query string
-        options.Events = new JwtBearerEvents
+        services.AddAuthentication(options =>
         {
-            OnMessageReceived = context =>
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+        .AddJwtBearer(options =>
+        {
+            options.RequireHttpsMetadata = false;
+            options.SaveToken = true;
+            options.TokenValidationParameters = new TokenValidationParameters
             {
-                var accessToken = context.Request.Query["access_token"];
-                var path = context.HttpContext.Request.Path;
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                ValidIssuer = configuration["Jwt:Issuer"],
+                ValidAudience = configuration["Jwt:Audience"],
+                IssuerSigningKey = new SymmetricSecurityKey(key),
+                ClockSkew = TimeSpan.Zero
+            };
 
-                if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs"))
-                {
-                    context.Token = accessToken;
-                }
-
-                return Task.CompletedTask;
-            }
-        };
-    });
-
-    services.AddAuthorization();
-
-    return services;
-}
-
-public static IServiceCollection AddCorsPolicy(this IServiceCollection services, IConfiguration configuration)
+            options.Events = new JwtBearerEvents
 {
-    var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? new[] { "http://localhost:5173" };
-
-    services.AddCors(options =>
+    OnMessageReceived = context =>
     {
-        options.AddPolicy("ChatAppCors", builder =>
+        var accessToken = context.Request.Query["access_token"];
+        var path = context.HttpContext.Request.Path;
+
+        if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs"))
         {
-            builder.WithOrigins(allowedOrigins)
-                   .AllowAnyHeader()
-                   .AllowAnyMethod()
-                   .AllowCredentials();
+            context.Token = accessToken;
+        }
+
+        return Task.CompletedTask;
+    }
+};
         });
-    });
 
-    return services;
-}
+        services.AddAuthorization();
 
-public static IApplicationBuilder AddMiddleware(this IApplicationBuilder app)
-{
-    app.UseMiddleware<ExceptionHandlingMiddleware>();
-    app.UseMiddleware<RequestLoggingMiddleware>();
-    return app;
-}
+        return services;
+    }
 
+    public static IServiceCollection AddCorsPolicy(this IServiceCollection services, IConfiguration configuration)
+    {
+       services.AddCors(options =>
+                    {
+                        options.AddPolicy("ChatAppCors", builder =>
+                        {
+                            builder
+                                .WithOrigins(
+                                    "https://silver-bassoon-q7494qwjggqrc9jr4-5173.app.github.dev",
+                                    "http://localhost:5173",
+                                    "https://localhost:5173"
+                                )
+                                .AllowAnyHeader()
+                                .AllowAnyMethod()
+                                .AllowCredentials();
+                        });
+                    });
+        return services;
+    }
+
+    public static IApplicationBuilder AddMiddleware(this IApplicationBuilder app)
+    {
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
+        app.UseMiddleware<RequestLoggingMiddleware>();
+        return app;
+    }
 }

@@ -1,6 +1,7 @@
 using ChattApplication.Application.DTOs;
 using ChattApplication.Application.Interfaces;
 using ChattApplication.Application.Helpers;
+using Microsoft.AspNetCore.Authorization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,6 +29,7 @@ public AuthController(
     _loginValidator = loginValidator;
 }
 
+[AllowAnonymous] 
 [HttpPost("register")]
 public async Task<ActionResult<ApiResponse<AuthResponse>>> Register([FromBody] RegisterRequest request)
 {
@@ -39,6 +41,7 @@ public async Task<ActionResult<ApiResponse<AuthResponse>>> Register([FromBody] R
     return Ok(ApiResponse<AuthResponse>.SuccessResponse(result, "Registration successful."));
 }
 
+[AllowAnonymous] 
 [HttpPost("login")]
 public async Task<ActionResult<ApiResponse<AuthResponse>>> Login([FromBody] LoginRequest request)
 {
